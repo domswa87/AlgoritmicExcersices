@@ -13,8 +13,8 @@ namespace AlgoritmicExcersices
         {
             FirstNonRepeteableChar,
             FirstRepeatingChar,
-            Case3,
-            Case4,
+            MostFrequentChar,
+            LastNonRepeatingChar,
             Case5
         }
 
@@ -28,9 +28,11 @@ namespace AlgoritmicExcersices
                 case TestCases.FirstRepeatingChar:
                     Start_FirstRepeatingChar(TestCases.FirstRepeatingChar.ToString());
                     break;
-                case TestCases.Case3:
+                case TestCases.MostFrequentChar:
+                    Start_MostFrequentChar(TestCases.MostFrequentChar.ToString());
                     break;
-                case TestCases.Case4:
+                case TestCases.LastNonRepeatingChar:
+                    Start_LastNonRepeatingChar(TestCases.LastNonRepeatingChar.ToString());
                     break;
                 case TestCases.Case5:
                     break;
@@ -71,6 +73,46 @@ namespace AlgoritmicExcersices
                 "abacabad",
                 "abcdef",
                 "abcabc"
+            };
+
+            foreach (string test in TestCases)
+            {
+                loggerDecorator.Start(test);
+            }
+
+            Logger.Log($"-------------EXCERCISE END: {excerciseName} --------------");
+        }
+
+        private static void Start_MostFrequentChar(string excerciseName)
+        {
+            IExcercise mostFrequent = new MostFrequentChar();
+            IExcercise loggerDecorator = new LoggerDecorator(mostFrequent, excerciseName);
+
+            List<string> TestCases = new List<string>
+            {
+                "abacabad",
+                "aaaabbc",
+                "abcabc"
+            };
+
+            foreach (string test in TestCases)
+            {
+                loggerDecorator.Start(test);
+            }
+
+            Logger.Log($"-------------EXCERCISE END: {excerciseName} --------------");
+        }
+
+        private static void Start_LastNonRepeatingChar(string excerciseName)
+        {
+            IExcercise lastNonRepeating = new LastNonRepeatingChar();
+            IExcercise loggerDecorator = new LoggerDecorator(lastNonRepeating, excerciseName);
+
+            List<string> TestCases = new List<string>
+            {
+                "abacabad",
+                "aaaabbc",
+                "aaaabccc"
             };
 
             foreach (string test in TestCases)

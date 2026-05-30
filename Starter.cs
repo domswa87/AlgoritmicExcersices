@@ -15,7 +15,7 @@ namespace AlgoritmicExcersices
             FirstRepeatingChar,
             MostFrequentChar,
             LastNonRepeatingChar,
-            Case5
+            SecondNonRepeatingChar
         }
 
         public static void Start(TestCases testCase)
@@ -34,7 +34,8 @@ namespace AlgoritmicExcersices
                 case TestCases.LastNonRepeatingChar:
                     Start_LastNonRepeatingChar(TestCases.LastNonRepeatingChar.ToString());
                     break;
-                case TestCases.Case5:
+                case TestCases.SecondNonRepeatingChar:
+                    Start_SecondNonRepeatingChar(TestCases.SecondNonRepeatingChar.ToString());
                     break;
                 default:
                     break;
@@ -113,6 +114,26 @@ namespace AlgoritmicExcersices
                 "abacabad",
                 "aaaabbc",
                 "aaaabccc"
+            };
+
+            foreach (string test in TestCases)
+            {
+                loggerDecorator.Start(test);
+            }
+
+            Logger.Log($"-------------EXCERCISE END: {excerciseName} --------------");
+        }
+
+        private static void Start_SecondNonRepeatingChar(string excerciseName)
+        {
+            IExcercise secondNonRepeating = new SecondNonRepeatingChar();
+            IExcercise loggerDecorator = new LoggerDecorator(secondNonRepeating, excerciseName);
+
+            List<string> TestCases = new List<string>
+            {
+                "abacabad",
+                "aaaabbc",
+                "abacabef"
             };
 
             foreach (string test in TestCases)

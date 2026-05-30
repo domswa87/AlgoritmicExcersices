@@ -8,7 +8,8 @@
             FirstRepeatingChar,
             MostFrequentChar,
             LastNonRepeatingChar,
-            SecondNonRepeatingChar
+            SecondNonRepeatingChar,
+            MissingLetterInSequence
         }
 
         public static void Start(TestCases testCase)

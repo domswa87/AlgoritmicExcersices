@@ -1,4 +1,5 @@
 using AlgoritmicExcersices.Excercise;
+using static AlgoritmicExcersices.Starter;
 
 namespace AlgoritmicExcersices
 {
@@ -12,25 +13,29 @@ namespace AlgoritmicExcersices
         public static IReadOnlyDictionary<Starter.TestCases, ExerciseDefinition> All { get; } =
             new Dictionary<Starter.TestCases, ExerciseDefinition>
             {
-                [Starter.TestCases.FirstNonRepeteableChar] = new ExerciseDefinition(
+                [TestCases.FirstNonRepeteableChar] = new ExerciseDefinition(
                     () => new FirstNonRepeteableChar(),
                     "abacabad", "aaaabbc", "aaaabccc"),
 
-                [Starter.TestCases.FirstRepeatingChar] = new ExerciseDefinition(
+                [TestCases.FirstRepeatingChar] = new ExerciseDefinition(
                     () => new FirstRepeatingChar(),
                     "abacabad", "abcdef", "abcabc"),
 
-                [Starter.TestCases.MostFrequentChar] = new ExerciseDefinition(
+                [TestCases.MostFrequentChar] = new ExerciseDefinition(
                     () => new MostFrequentChar(),
                     "abacabad", "aaaabbc", "abcabc"),
 
-                [Starter.TestCases.LastNonRepeatingChar] = new ExerciseDefinition(
+                [TestCases.LastNonRepeatingChar] = new ExerciseDefinition(
                     () => new LastNonRepeatingChar(),
                     "abacabad", "aaaabbc", "aaaabccc"),
 
-                [Starter.TestCases.SecondNonRepeatingChar] = new ExerciseDefinition(
+                [TestCases.SecondNonRepeatingChar] = new ExerciseDefinition(
                     () => new SecondNonRepeatingChar(),
                     "abacabad", "aaaabbc", "abacabef"),
+
+                [TestCases.MissingLetterInSequence] = new ExerciseDefinition(
+                    () => new MissingLetterInSequence(),
+                    "abcdeg", "abcdf", "abcefg"),
             };
     }
 }

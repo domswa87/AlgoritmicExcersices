@@ -6,11 +6,6 @@ using System.Threading.Tasks;
 
 namespace AlgoritmicExcersices.Excercise
 {
-    public interface IExcercise
-    {
-        char Start(string input);
-    }
-
     public class FirstNonRepeteableChar : IExcercise
     {
 

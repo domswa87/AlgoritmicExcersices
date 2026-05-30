@@ -16,20 +16,33 @@ namespace AlgoritmicExcersices
         {
             _inner = inner;
             this.excerciseName = excerciseName;
-            Logger.Log($"-------------EXCERCISE START: {excerciseName} --------------");
         }
 
         public char Start(string input)
         {
-            Logger.Log($"-------------TEST CASE START: {excerciseName} --------------");
+            Logger.Log($"-------------TEST CASE START----------------");
             Logger.Log($"INPUT: {input}");
 
             var result = _inner.Start(input);
 
             Logger.Log($"RESULT: {result}");
-            Logger.Log($"------------TEST CASE END: {excerciseName} --------------");
+            Logger.Log($"-------------TEST CASE END-------------------");
 
             return result;
+        }
+
+        public static void Run(IExcercise exercise, string excerciseName, IEnumerable<string> testCases)
+        {
+            Logger.Log($"-------------EXCERCISE START: {excerciseName} --------------");
+
+            var decorated = new LoggerDecorator(exercise, excerciseName);
+
+            foreach (string test in testCases)
+            {
+                decorated.Start(test);
+            }
+
+            Logger.Log($"-------------EXCERCISE END: {excerciseName} --------------");
         }
     }
 }

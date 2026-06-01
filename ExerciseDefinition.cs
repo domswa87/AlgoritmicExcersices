@@ -11,7 +11,9 @@ namespace AlgoritmicExcersices
         Func<IExcercise<TInput, TResult>> Create,
         params TInput[] TestCases) : IExerciseDefinition
     {
-        public void Run(string exerciseName) =>
-            LoggerDecorator<TInput, TResult>.Run(Create(), exerciseName, TestCases);
+        public void Run(string exerciseName) {
+            var created = Create();
+            LoggerDecorator<TInput, TResult>.Run(created, exerciseName, TestCases);
+        }
     }
 }

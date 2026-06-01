@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AlgoritmicExcersices.Excercise
 {
-    public class MostFrequentChar : IExcercise
+    public class MostFrequentChar : IExcercise<string, char>
     {
         public char Start(string input)
         {

@@ -1,6 +1,6 @@
 namespace AlgoritmicExcersices.Excercise
 {
-    public class MissingLetterInSequence : IExcercise
+    public class MissingLetterInSequence : IExcercise<string, char>
     {
         public char Start(string input)
         {

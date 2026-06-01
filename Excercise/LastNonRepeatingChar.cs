@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AlgoritmicExcersices.Excercise
 {
-    public class LastNonRepeatingChar : IExcercise
+    public class LastNonRepeatingChar : IExcercise<string, char>
     {
         public char Start(string input)
         {

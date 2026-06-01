@@ -1,7 +1,7 @@
 namespace AlgoritmicExcersices.Excercise
 {
-    public interface IExcercise
+    public interface IExcercise<TInput, TResult>
     {
-        char Start(string input);
+        TResult Start(TInput input);
     }
 }

@@ -9,17 +9,18 @@
             MostFrequentChar,
             LastNonRepeatingChar,
             SecondNonRepeatingChar,
-            MissingLetterInSequence
+            MissingLetterInSequence,
+            MaxArrayElement
         }
 
         public static void Start(TestCases testCase)
         {
-            if (!ExerciseCatalog.All.TryGetValue(testCase, out ExerciseDefinition? definition))
+            if (!ExerciseCatalog.All.TryGetValue(testCase, out IExerciseDefinition? definition))
             {
                 return;
             }
 
-            LoggerDecorator.Run(definition.Create(), testCase.ToString(), definition.TestCases);
+            definition.Run(testCase.ToString());
         }
     }
 }
